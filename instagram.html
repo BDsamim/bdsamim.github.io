@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BDsamim — Instagram</title>
+<link rel="icon" href="assets/photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-platform="instagram">
+<header><div class="wrap bar">
+  <a class="logo" href="index.html">BDsamim<span>.</span></a>
+  <nav>
+    <a href="index.html" data-t="home"></a>
+    <a href="index.html#catalog">YouTube</a>
+    <a href="facebook.html">Facebook</a>
+    <a href="instagram.html" aria-current="page">Instagram</a>
+    <a href="tiktok.html">TikTok</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="bn" aria-pressed="true">বাংলা</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </nav>
+</div></header>
+<main class="wrap catalog">
+  <p class="kicker" data-t="kicker"></p>
+  <h2 data-t="title"></h2>
+  <p class="sub" data-t="sub"></p>
+  <div class="tools">
+    <div class="filters" id="filters"></div>
+    <a class="btn primary" id="follow" target="_blank" rel="noopener"></a>
+  </div>
+  <div class="grid feed" id="grid"></div>
+  <p class="empty" id="empty" hidden></p>
+  <div class="more"><button class="btn" id="more" data-t="more" hidden></button></div>
+</main>
+<footer><div class="wrap"><span>© <span id="yr"></span> BDsamim</span><span id="foot"></span></div></footer>
+<script src="assets/feed.js"></script>
+</body>
+</html>

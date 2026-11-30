@@ -15,6 +15,7 @@
 <style>
 :root{--bg:#F3EFE8;--card:#FFFFFF;--line:#E3DDD2;--soft:#E8E1D6;--ink:#1C1B19;--ink2:#2E2D2A;--muted:#5F5B55;--accent:#9C4A2F}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri','Inter',sans-serif;font-size:16px;line-height:1.6}
 html[lang=en] body{font-family:'Inter','Hind Siliguri',sans-serif}
@@ -89,8 +90,10 @@ footer a{color:var(--muted);margin-left:20px}
 <header><div class="wrap bar">
   <a class="logo" href="#top">BDsamim<span>.</span></a>
   <nav>
-    <a href="#catalog" data-t="navCatalog"></a>
-    <a href="#series" data-t="navSeries"></a>
+    <a href="#catalog">YouTube</a>
+    <a href="facebook.html">Facebook</a>
+    <a href="instagram.html">Instagram</a>
+    <a href="tiktok.html">TikTok</a>
     <a href="#about" data-t="navAbout"></a>
     <div class="lang" role="group" aria-label="Language">
       <button data-lang="bn" aria-pressed="true">বাংলা</button>
@@ -170,7 +173,7 @@ const T = {
   bn:{navCatalog:'ক্যাটালগ',navSeries:'৩৬৫ সিরিজ',navAbout:'পরিচিতি',kicker:'কন্টেন্ট ক্রিয়েটর · সৌদি আরব',name:'বিডি শামীম',
     tagline:'প্রবাস থেকে বাংলাদেশের রাজনীতি, সৌদি আরবে ড্রাইভিং ও প্রবাস জীবন — আর মাঝে মাঝে আন্তর্জাতিক রাজনীতি।',
     ctaYt:'ইউটিউবে দেখুন',ctaCatalog:'সব ভিডিও দেখুন',seriesKicker:'চলমান সিরিজ',seriesTitle:'৩৬৫ দিন, ৩৬৫টি ভিডিও',
-    seriesBody:'প্রতিদিন একটি করে ভিডিও — রাজনীতি, ট্রেন্ডিং বিষয় আর সৌদি আরবের পথের জীবন।',catalogTitle:'ভিডিও ক্যাটালগ',
+    seriesBody:'প্রতিদিন একটি করে ভিডিও — রাজনীতি, ট্রেন্ডিং বিষয় আর সৌদি আরবের পথের জীবন।',catalogTitle:'ইউটিউব ভিডিও',
     catalogBody:'সব ভিডিও বিষয় অনুযায়ী সাজানো। যে প্ল্যাটফর্মে খুশি, সেখানে দেখুন।',loadMore:'আরও দেখুন',aboutTitle:'পরিচিতি',
     about1:'আমি সৌদি আরবে থাকা একজন বাংলাদেশি। প্রবাস থেকে প্রতিদিন বাংলাদেশের রাজনীতি আর সোশ্যাল মিডিয়ার ট্রেন্ডিং বিষয় নিয়ে কথা বলি।',
     about2:'পাশাপাশি দক্ষিণ সৌদি আরবজুড়ে আমার ড্রাইভিং জীবন আর প্রবাস জীবনের বাস্তব চিত্র তুলে ধরি।',contact:'যোগাযোগ ও কোলাবরেশন:',
@@ -179,7 +182,7 @@ const T = {
   en:{navCatalog:'Catalog',navSeries:'365 Series',navAbout:'About',kicker:'Content creator · Saudi Arabia',name:'BDsamim',
     tagline:'Bangladesh politics from abroad, driving and expat life in Saudi Arabia — and, now and then, international politics.',
     ctaYt:'Watch on YouTube',ctaCatalog:'Browse all videos',seriesKicker:'Ongoing series',seriesTitle:'365 days, 365 videos',
-    seriesBody:'One video every single day — politics, trending topics and life on the road in Saudi Arabia.',catalogTitle:'Video catalog',
+    seriesBody:'One video every single day — politics, trending topics and life on the road in Saudi Arabia.',catalogTitle:'YouTube videos',
     catalogBody:'Every video, sorted by topic. Watch on the platform you prefer.',loadMore:'Load more',aboutTitle:'About',
     about1:'I am a Bangladeshi living in Saudi Arabia. From abroad, I follow and talk about Bangladesh politics and the topics trending on social media every day.',
     about2:'Between those, I share my driving life across southern Saudi Arabia and what expat life really looks like.',contact:'For collaborations:',

@@ -1,0 +1,95 @@
+/* Shared script for facebook.html, instagram.html, tiktok.html.
+   Content comes from data/<platform>.txt — one link per line, newest at the top.
+   Optional category after a "|":  politics, international, trending, vlog  */
+
+const PROFILES = {
+  youtube:   "https://www.youtube.com/@BDsamimofficial",
+  facebook:  "https://www.facebook.com/bdsamimfanpage",
+  instagram: "https://www.instagram.com/bdsamimofficial",
+  tiktok:    "https://www.tiktok.com/@bdsamim"
+};
+const PER_PAGE = 9;
+const PLATFORM = document.body.dataset.platform;
+const NAME = { facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok' }[PLATFORM];
+
+const T = {
+  bn: { home: 'হোম', about: 'পরিচিতি', kicker: 'কন্টেন্ট', title: NAME + ' ভিডিও',
+        sub: NAME + '-এ পোস্ট করা সব ভিডিও, বিষয় অনুযায়ী সাজানো।', open: NAME + '-এ দেখুন ↗',
+        follow: NAME + '-এ ফলো করুন', empty: 'এখনো কোনো ভিডিও যোগ করা হয়নি।', more: 'আরও দেখুন',
+        cats: { all: 'সব', bdpol: 'বাংলাদেশের রাজনীতি', intl: 'আন্তর্জাতিক', trend: 'ট্রেন্ডিং', expat: 'ড্রাইভিং ও প্রবাস জীবন' } },
+  en: { home: 'Home', about: 'About', kicker: 'Content', title: NAME + ' videos',
+        sub: 'Everything posted on ' + NAME + ', sorted by topic.', open: 'Open on ' + NAME + ' ↗',
+        follow: 'Follow on ' + NAME, empty: 'No videos added yet.', more: 'Load more',
+        cats: { all: 'All', bdpol: 'Bangladesh Politics', intl: 'International', trend: 'Trending', expat: 'Driving & Expat Life' } }
+};
+const CAT_WORDS = {
+  bdpol: ['politics', 'bdpol', 'রাজনীতি'], intl: ['international', 'intl', 'আন্তর্জাতিক'],
+  trend: ['trending', 'trend', 'ট্রেন্ডিং'], expat: ['vlog', 'driving', 'expat', 'ভ্লগ', 'প্রবাস']
+};
+
+let lang = (() => { try { return localStorage.getItem('lang') || 'bn'; } catch (e) { return 'bn'; } })();
+let cat = 'all', shown = PER_PAGE, items = [];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function parse(text) {
+  return text.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => {
+    const [url, c = ''] = l.split('|').map(x => x.trim());
+    const w = c.toLowerCase();
+    const key = Object.keys(CAT_WORDS).find(k => CAT_WORDS[k].some(x => w.includes(x))) || 'trend';
+    return { url: /^https?:\/\//.test(url) ? url : 'https://' + url, cat: key };
+  });
+}
+
+function embed(url) {
+  let m;
+  if (PLATFORM === 'facebook' && /facebook\.com|fb\.watch/.test(url)) {
+    const video = /\/reel\/|\/videos\/|\/watch|fb\.watch|\/share\/[vr]\//.test(url);
+    const src = 'https://www.facebook.com/plugins/' + (video ? 'video' : 'post') + '.php?href=' +
+      encodeURIComponent(url) + '&show_text=' + (video ? 'false' : 'true') + '&width=500';
+    return `<iframe class="${video ? 'h-fbv' : 'h-fbp'}" src="${esc(src)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Facebook"></iframe>`;
+  }
+  if (PLATFORM === 'instagram' && (m = url.match(/instagram\.com\/(?:[^\/]+\/)?(p|reels?|tv)\/([A-Za-z0-9_-]+)/))) {
+    const kind = m[1].startsWith('reel') ? 'reel' : m[1];
+    return `<iframe class="h-ig" src="https://www.instagram.com/${kind}/${m[2]}/embed/" loading="lazy" allowfullscreen title="Instagram"></iframe>`;
+  }
+  if (PLATFORM === 'tiktok' && (m = url.match(/tiktok\.com\/.*\/video\/(\d+)/))) {
+    return `<iframe class="h-tt" src="https://www.tiktok.com/embed/v2/${m[1]}" loading="lazy" allow="encrypted-media; fullscreen" allowfullscreen title="TikTok"></iframe>`;
+  }
+  return `<a class="linkcard" href="${esc(url)}" target="_blank" rel="noopener">${esc(T[lang].open)}</a>`;
+}
+
+function render() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.title = 'BDsamim — ' + NAME;
+  document.querySelectorAll('[data-t]').forEach(el => el.textContent = t[el.dataset.t]);
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  document.getElementById('filters').innerHTML = Object.keys(t.cats)
+    .map(c => `<button data-cat="${c}" aria-pressed="${c === cat}">${t.cats[c]}</button>`).join('');
+  const follow = document.getElementById('follow');
+  follow.href = PROFILES[PLATFORM]; follow.textContent = t.follow;
+  document.getElementById('foot').innerHTML = ['youtube', 'facebook', 'instagram', 'tiktok']
+    .map(p => `<a href="${PROFILES[p]}" target="_blank" rel="noopener">${p === 'tiktok' ? 'TikTok' : p === 'youtube' ? 'YouTube' : p[0].toUpperCase() + p.slice(1)}</a>`).join('');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const list = items.filter(i => cat === 'all' || i.cat === cat);
+  document.getElementById('grid').innerHTML = list.slice(0, shown).map(i => `
+    <article class="post">${embed(i.url)}
+      <div class="body"><span class="cat">${t.cats[i.cat]}</span>
+      <a class="date" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(t.open)}</a></div>
+    </article>`).join('');
+  const empty = document.getElementById('empty');
+  empty.hidden = list.length > 0; empty.textContent = t.empty;
+  document.getElementById('more').hidden = list.length <= shown;
+}
+
+document.addEventListener('click', e => {
+  const l = e.target.closest('[data-lang]'), c = e.target.closest('[data-cat]');
+  if (l) { lang = l.dataset.lang; try { localStorage.setItem('lang', lang); } catch (_) {} render(); }
+  if (c) { cat = c.dataset.cat; shown = PER_PAGE; render(); }
+  if (e.target.id === 'more') { shown += PER_PAGE; render(); }
+});
+
+fetch('data/' + PLATFORM + '.txt', { cache: 'no-cache' })
+  .then(r => r.ok ? r.text() : '').catch(() => '')
+  .then(txt => { items = parse(txt); render(); });
+render();

@@ -1,0 +1,4 @@
+# TikTok — one link per line, NEWEST AT THE TOP.
+# After the link you can add | and a category: politics, international, trending, vlog
+# Example (remove the # at the start to use it):
+# https://www.tiktok.com/... | politics
