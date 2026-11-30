@@ -1,0 +1,10 @@
+{
+  "_help": "Optional extras per YouTube video id. Add Facebook/Instagram/TikTok links, force a category (bdpol, intl, trend, expat) or a 365 day number. Example below — copy the block and change the id.",
+  "VIDEO_ID_HERE": {
+    "facebook": "https://facebook.com/...",
+    "instagram": "https://instagram.com/reel/...",
+    "tiktok": "https://tiktok.com/@.../video/...",
+    "category": "bdpol",
+    "day": 94
+  }
+}
