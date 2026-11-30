@@ -89,7 +89,28 @@ document.addEventListener('click', e => {
   if (e.target.id === 'more') { shown += PER_PAGE; render(); }
 });
 
-fetch('data/' + PLATFORM + '.txt', { cache: 'no-cache' })
-  .then(r => r.ok ? r.text() : '').catch(() => '')
-  .then(txt => { items = parse(txt); render(); });
+/* Auto-category for posts fetched automatically (same rules as the home page) */
+const RULES = [
+  ['expat', ['vlog','ভ্লগ','driving','ড্রাইভিং','প্রবাস জীবন','expat life','abha','আবহা','khamis','খামিস','road trip']],
+  ['bdpol', ['bangladesh politic','রাজনীতি','নির্বাচন','election','বিএনপি','bnp','আওয়ামী','awami','জামায়াত','jamaat','এনসিপি','ncp','ইউনূস','yunus','তারেক','সংসদ','সরকার','#bdpolitics']],
+  ['intl',  ['international','আন্তর্জাতিক','world','বিশ্ব','ভারত','india','আমেরিকা','america','usa','trump','ট্রাম্প','ইরান','iran','ইসরায়েল','israel','গাজা','gaza','ফিলিস্তিন','palestine','রাশিয়া','russia','ইউক্রেন','ukraine','চীন','china','পাকিস্তান','pakistan']],
+];
+function classify(text) {
+  const t = (text || '').toLowerCase();
+  for (const [c, words] of RULES) if (words.some(w => t.includes(w.toLowerCase()))) return c;
+  return 'trend';
+}
+
+/* Manual links (.txt) first, then automatic posts (.json), newest first, no duplicates */
+Promise.all([
+  fetch('data/' + PLATFORM + '.txt', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => ''),
+  fetch('data/' + PLATFORM + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).catch(() => [])
+]).then(([txt, auto]) => {
+  const manual = parse(txt);
+  const seen = new Set(manual.map(i => i.url));
+  const autoItems = (Array.isArray(auto) ? auto : []).filter(a => a.url && !seen.has(a.url))
+    .map(a => ({ url: a.url, cat: classify(a.title + ' ' + a.caption) }));
+  items = manual.concat(autoItems);
+  render();
+});
 render();
