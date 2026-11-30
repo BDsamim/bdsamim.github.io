@@ -262,7 +262,7 @@ const RULES = [
   ['intl',  ['international','আন্তর্জাতিক','world','বিশ্ব','ভারত','india','আমেরিকা','america','usa','trump','ট্রাম্প','ইরান','iran','ইসরায়েল','israel','গাজা','gaza','ফিলিস্তিন','palestine','রাশিয়া','russia','ইউক্রেন','ukraine','চীন','china','পাকিস্তান','pakistan']],
 ];
 
-let lang = (()=>{try{return localStorage.getItem('lang')||'bn'}catch(e){return 'bn'}})();
+let lang = (()=>{try{return localStorage.getItem('lang')||'en'}catch(e){return 'bn'}})();
 let cat = 'all', q = '', shown = CONFIG.perPage, videos = [], extra = {};
 const bnNum = s => String(s).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 const num = s => lang === 'bn' ? bnNum(s) : String(s);
