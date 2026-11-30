@@ -2,4 +2,9 @@
 # After the link you can add | and a category: politics, international, trending, vlog
 # Example (remove the # at the start to use it):
 # https://www.facebook.com/... | politics
+https://www.facebook.com/reel/2341503666635440
+https://www.facebook.com/reel/1165802992876502
+https://www.facebook.com/reel/1817899286098363
 https://www.facebook.com/reel/2182261642373029
+https://www.facebook.com/reel/1604876694992326
+https://www.facebook.com/reel/1434722548109726
