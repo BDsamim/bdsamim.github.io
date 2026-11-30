@@ -18,3 +18,8 @@ Tip: put the day number in the title, e.g. "Day 94 | ..." or "দিন ৯৪ |
 - Keep the canonical domain as `https://bdsamim.github.io/` unless the site is moved to a custom domain.
 - After publishing, add `https://bdsamim.github.io/sitemap.xml` in Google Search Console.
 - Search ranking and indexing are controlled by search engines and are not guaranteed.
+
+
+## Dark Premium redesign
+
+The site now uses `assets/premium.css` for the shared Dark Premium visual system. The homepage keeps the bilingual interface, YouTube video feed loader, 365-day progress display, SEO metadata, and social links. Platform pages share the same visual theme.
