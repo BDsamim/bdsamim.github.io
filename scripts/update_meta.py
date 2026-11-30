@@ -10,18 +10,26 @@ import os
 import pathlib
 import sys
 import urllib.parse
+import urllib.error
 import urllib.request
 
 API = "https://graph.facebook.com/v27.0/"
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
-TOKEN = os.environ.get("META_TOKEN", "").strip()
+TOKEN = os.environ.get("META_TOKEN", "").strip().strip('"').strip("'").strip()
 
 
 def get(path, **params):
     params["access_token"] = TOKEN
     url = API + path + "?" + urllib.parse.urlencode(params)
-    with urllib.request.urlopen(url, timeout=30) as r:
-        return json.loads(r.read())
+    try:
+        with urllib.request.urlopen(url, timeout=30) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:  # show Facebook's own error message (never the token)
+        try:
+            msg = json.loads(e.read()).get("error", {}).get("message", "")
+        except Exception:
+            msg = ""
+        raise RuntimeError(f"HTTP {e.code}: {msg}") from None
 
 
 def safe_list(path, **params):
@@ -85,14 +93,32 @@ def merge(name, fresh):
 
 
 def main():
+    global TOKEN
     if not TOKEN:
         print("META_TOKEN not set — skipping Facebook/Instagram")
         return
     try:
-        me = get("me", fields="id,name,instagram_business_account")
+        me = get("me", fields="id,name")
     except Exception as e:
-        print(f"warning: token check failed ({e}) — the token may have expired; skipping")
+        print(f"warning: token check failed ({e}); skipping")
         return
+    try:
+        me = get("me", fields="id,name,instagram_business_account")
+        print("Token type: Page token")
+    except Exception:
+        # A user token was saved instead of a page token: find the page through it.
+        print("Token type: user token - looking up the page")
+        try:
+            pages = get("me/accounts", fields="name,id,access_token,instagram_business_account").get("data", [])
+        except Exception as e:
+            print(f"warning: could not list pages ({e}); skipping")
+            return
+        if not pages:
+            print("warning: no pages found for this token; skipping")
+            return
+        page = next((p for p in pages if p.get("name", "").lower() == "bdsamim"), pages[0])
+        TOKEN = page["access_token"]
+        me = page
     print("Page:", me.get("name"))
     merge("facebook.json", facebook(me["id"]))
     ig = (me.get("instagram_business_account") or {}).get("id")
