@@ -2,3 +2,9 @@
 # After the link you can add | and a category: politics, international, trending, vlog
 # Example (remove the # at the start to use it):
 # https://www.tiktok.com/... | politics
+https://www.tiktok.com/@bdsamim/video/7713219792823520520 | politics
+https://www.tiktok.com/@bdsamim/video/7706236253473164550
+https://www.tiktok.com/@bdsamim/video/7711394100477529362
+https://www.tiktok.com/@bdsamim/video/6945667983838612737
+https://www.tiktok.com/@bdsamim/video/7710350878435495188
+https://www.tiktok.com/@bdsamim/video/7707003707614989588
