@@ -101,16 +101,20 @@ function classify(text) {
   return 'trend';
 }
 
-/* Manual links (.txt) first, then automatic posts (.json), newest first, no duplicates */
+/* Newest uploads first (like YouTube): automatic posts (.json) sorted by
+   published date descending; manual links (.txt, no dates) after them,
+   keeping their file order. No duplicates. */
 Promise.all([
   fetch('data/' + PLATFORM + '.txt', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => ''),
   fetch('data/' + PLATFORM + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).catch(() => [])
 ]).then(([txt, auto]) => {
   const manual = parse(txt);
   const seen = new Set(manual.map(i => i.url));
+  const ts = a => { const v = Date.parse(a.published || a.date || a.created_at || ''); return isNaN(v) ? -Infinity : v; };
   const autoItems = (Array.isArray(auto) ? auto : []).filter(a => a.url && !seen.has(a.url))
-    .map(a => ({ url: a.url, cat: classify(a.title + ' ' + a.caption) }));
-  items = manual.concat(autoItems);
+    .map((a, i) => ({ url: a.url, cat: classify(a.title + ' ' + a.caption), _ts: ts(a), _i: i }))
+    .sort((x, y) => (y._ts - x._ts) || (x._i - y._i));
+  items = autoItems.concat(manual);
   render();
 });
 render();
