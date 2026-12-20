@@ -95,7 +95,6 @@ h2{font-size:clamp(28px,4vw,40px);margin:0;line-height:1.15}
 .count-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:16px;font-weight:600;color:#fff}
 .count-meta .dot{color:var(--red2)}
 .count-meta #dayLeft{color:var(--muted);font-weight:500}
-.series-note{margin:12px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
 .track{height:11px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden;margin-top:16px;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
 .track i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--red),var(--red2));box-shadow:0 0 18px rgba(230,51,41,.65);transition:width 1.2s cubic-bezier(.22,1,.36,1)}
 video{width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;object-fit:cover;display:block}
@@ -210,7 +209,6 @@ h2.in .w{opacity:1;transform:none}
 <div class="count-main"><b id="dayNow">১১১</b><span id="dayOf">/ ৩৬৫ দিন সম্পন্ন</span></div>
 <div class="count-meta"><span id="dayToday">আজ ১১২তম দিন</span><span class="dot" aria-hidden="true">•</span><span id="dayLeft">২৫৪ দিন বাকি</span></div>
 <div class="track" role="progressbar" id="dayTrack" aria-label="365 day series progress" aria-valuemin="0" aria-valuemax="365" aria-valuenow="111"><i id="dayBar" style="width:30.4%"></i></div>
-<p class="series-note" id="seriesNote">১ সেপ্টেম্বর ২০২৬ থেকে প্রতিদিন একটি করে ভিডিও — কাউন্টার প্রতিদিন নিজে নিজে আপডেট হয়।</p>
 </div></div>
 <video src="assets/intro.mp4" poster="assets/intro-poster.jpg" controls playsinline preload="metadata" aria-label="BDsamim intro"></video>
 </div></div>
@@ -272,7 +270,6 @@ function renderSeries(){
  document.getElementById('dayOf').textContent=lang==='bn'?'/ '+num(365)+' দিন সম্পন্ন':'/ 365 days completed';
  document.getElementById('dayToday').textContent=!st.started?(lang==='bn'?'শীঘ্রই শুরু':'Starting soon'):st.done?(lang==='bn'?'সিরিজ সম্পন্ন 🎉':'Series complete 🎉'):(lang==='bn'?'আজ '+bnOrdinal(st.todayDay)+' দিন':'Today is day '+st.todayDay+' ('+enOrdinal(st.todayDay)+' day)');
  document.getElementById('dayLeft').textContent=lang==='bn'?num(st.remaining)+' দিন বাকি':st.remaining+' days to go';
- document.getElementById('seriesNote').textContent=lang==='bn'?'১ সেপ্টেম্বর ২০২৬ থেকে প্রতিদিন একটি করে ভিডিও — কাউন্টার প্রতিদিন নিজে নিজে আপডেট হয়।':'One video every day since 1 September 2026 — the counter updates automatically every day.';
  const bar=document.getElementById('dayBar'),track=document.getElementById('dayTrack');
  bar.style.width=(shown/365*100).toFixed(1)+'%';
  track.setAttribute('aria-valuenow',String(st.completed));
