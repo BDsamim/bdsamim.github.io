@@ -101,20 +101,36 @@ function classify(text) {
   return 'trend';
 }
 
-/* Newest uploads first (like YouTube): automatic posts (.json) sorted by
-   published date descending; manual links (.txt, no dates) after them,
-   keeping their file order. No duplicates. */
+/* Newest upload first (like YouTube), strictly by date: every dated item
+   (automatic .json posts, plus manual links whose date can be derived —
+   TikTok video IDs embed their upload timestamp) is merged, de-duplicated
+   and sorted newest-first, so the single most recent upload is always at
+   the very top. Manual/undated links never outrank a dated upload: they
+   follow, in file order. A manual link that duplicates an automatic post
+   keeps that post's date instead of dropping to the bottom. */
+function derivedTs(url) {
+  const m = url.match(/tiktok\.com\/.*\/video\/(\d+)/);
+  if (m) { try { return Number(BigInt(m[1]) >> 32n) * 1000; } catch (e) {} }
+  return -Infinity;
+}
 Promise.all([
   fetch('data/' + PLATFORM + '.txt', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => ''),
   fetch('data/' + PLATFORM + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).catch(() => [])
 ]).then(([txt, auto]) => {
-  const manual = parse(txt);
-  const seen = new Set(manual.map(i => i.url));
-  const ts = a => { const v = Date.parse(a.published || a.date || a.created_at || ''); return isNaN(v) ? -Infinity : v; };
-  const autoItems = (Array.isArray(auto) ? auto : []).filter(a => a.url && !seen.has(a.url))
-    .map((a, i) => ({ url: a.url, cat: classify(a.title + ' ' + a.caption), _ts: ts(a), _i: i }))
-    .sort((x, y) => (y._ts - x._ts) || (x._i - y._i));
-  items = autoItems.concat(manual);
+  const norm = u => u.replace(/\/+$/, '');
+  const ts = a => { const v = Date.parse(a.published || a.date || a.created_at || ''); return isNaN(v) ? derivedTs(a.url) : v; };
+  const byUrl = new Map();
+  const add = item => {
+    const k = norm(item.url), prev = byUrl.get(k);
+    if (!prev) { byUrl.set(k, item); return; }
+    // duplicate: keep the dated copy's timestamp (and its position source)
+    if (prev._ts === -Infinity && item._ts !== -Infinity) { prev._ts = item._ts; prev._i = item._i; }
+  };
+  (Array.isArray(auto) ? auto : []).filter(a => a.url)
+    .forEach((a, i) => add({ url: a.url, cat: classify(a.title + ' ' + a.caption), _ts: ts(a), _i: i }));
+  parse(txt).forEach((m, i) => add({ url: m.url, cat: m.cat, _ts: derivedTs(m.url), _i: 100000 + i }));
+  items = [...byUrl.values()].sort((x, y) =>
+    ((x._ts === -Infinity) - (y._ts === -Infinity)) || (y._ts - x._ts) || (x._i - y._i));
   render();
 });
 render();
