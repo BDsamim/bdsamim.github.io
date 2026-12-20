@@ -101,8 +101,13 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:26px 0 34px;colo
 @media(max-width:760px){
  nav{display:none;position:absolute;top:64px;left:16px;right:16px;flex-direction:column;align-items:flex-start;background:#0A0F1C;border:1px solid var(--line);border-radius:16px;padding:18px}
  nav.is-open{display:flex}.menu-toggle{display:block}
- .hero{min-height:560px}.hero-in{padding:38px 24px;align-self:flex-end}
- .hero::after{background:linear-gradient(0deg,rgba(5,7,13,.96) 8%,rgba(5,7,13,.55) 55%,rgba(5,7,13,.05))}
+ /* Mobile hero: show the FULL 16:9 picture (no crop), text below it */
+ .hero{display:block;min-height:0;margin-top:18px}
+ .hero img.bg{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:center;background:#000;transform:none!important}
+ .hero::after{display:none}
+ .beam{display:none}
+ .hero-in{padding:26px 22px 32px;max-width:none;background:linear-gradient(180deg,#0A0F1C,#05070D)}
+ .hero h1{font-size:clamp(44px,13vw,64px)}
  .series-grid{grid-template-columns:1fr}.band{padding:26px}
 }
 
@@ -283,7 +288,7 @@ if(!reduced){
     if(ticking)return;ticking=true;
     requestAnimationFrame(function(){
       var y=window.scrollY;
-      if(bg&&y<900)bg.style.transform='scale(1.06) translateY('+(y*.14)+'px)';
+      if(bg&&y<900&&window.innerWidth>760)bg.style.transform='scale(1.06) translateY('+(y*.14)+'px)';else if(bg)bg.style.transform='';
       if(globe){var r=globe.parentElement.getBoundingClientRect();globe.style.transform='translateY('+Math.max(-40,Math.min(40,(r.top-innerHeight/2)*-.06))+'px)'}
       ticking=false;
     });
