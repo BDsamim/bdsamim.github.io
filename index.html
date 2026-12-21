@@ -345,14 +345,13 @@ const SOCIALS=[['YouTube',CONFIG.youtube,'@BDsamimofficial'],['Facebook',CONFIG.
    21 Dec 2026 completed=111 and today is day 112. Auto-increments daily. */
 function seriesState(now){
  now=now||new Date();
- const parts={};
- new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).forEach(p=>parts[p.type]=+p.value);
- const todayUTC=Date.UTC(parts.year,parts.month-1,parts.day);
- const startUTC=Date.UTC(2026,8,1);
- const elapsed=Math.floor((todayUTC-startUTC)/86400000);
- const completed=Math.max(0,Math.min(365,elapsed));
- const todayDay=elapsed<0?0:Math.min(365,elapsed+1);
- return{completed:completed,todayDay:todayDay,remaining:365-completed,started:elapsed>=0,done:completed>=365};
+ /* Day 1 completed at 19:00 Asia/Riyadh (16:00 UTC) on 2026-09-01;
+    counter increments daily at 19:00 Riyadh. */
+ const startUTC=Date.UTC(2026,8,1,16,0);
+ const elapsed=Math.floor((now.getTime()-startUTC)/86400000);
+ const completed=Math.max(0,Math.min(365,elapsed+1));
+ const todayDay=completed;
+ return{completed:completed,todayDay:todayDay,remaining:365-completed,started:now.getTime()>=startUTC-86400000,done:completed>=365};
 }
 function bnOrdinal(n){
  if(n===1)return'১ম';if(n===2)return'২য়';if(n===3)return'৩য়';if(n===4)return'৪র্থ';
@@ -395,7 +394,7 @@ function renderSeries(){
    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){startCount();io.disconnect();}})},{threshold:.25});
    io.observe(el);
   }else startCount();
-  /* roll over at Dhaka midnight without a manual edit */
+  /* roll over at 19:00 Asia/Riyadh without a manual edit */
   setInterval(()=>{if(!seriesAnimating)renderSeries();},60000);
  }
 }
