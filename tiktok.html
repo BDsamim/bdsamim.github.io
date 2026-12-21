@@ -217,42 +217,53 @@ nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',functio
  function resize(){
   var d=Math.min(window.devicePixelRatio||1,1.5);
   W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
-  var n=W<640?26:60;ps=[];
-  for(var i=0;i<n;i++)ps.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.1,
-    vx:(Math.random()-.5)*.16,vy:-.05-Math.random()*.22,
-    hue:Math.random()<.72?'230,51,41':'245,166,35',a:.14+Math.random()*.4,ph:Math.random()*6.28});
+  var n=W<640?42:90;ps=[];
+  for(var i=0;i<n;i++)ps.push({x:Math.random()*W,y:Math.random()*H,r:1.4+Math.random()*2.9,
+    vx:(Math.random()-.5)*.9,vy:-.28-Math.random()*.62,
+    hue:Math.random()<.72?'230,51,41':'245,166,35',a:.24+Math.random()*.5,ph:Math.random()*6.28,sp:2.2+Math.random()*2.4});
  }
  resize();addEventListener('resize',resize);
  document.addEventListener('visibilitychange',function(){running=!document.hidden;if(running)requestAnimationFrame(frame);});
  function frame(now){
   if(!running)return;
   var t=(now-t0)/1000;x.clearRect(0,0,W,H);
-  // faint dotted grid, slowly drifting
-  x.fillStyle='rgba(150,170,220,.055)';
-  var gap=44,ox=(t*4)%gap,oy=(t*2)%gap;
-  for(var gx=-gap+ox;gx<W;gx+=gap)for(var gy=-gap+oy;gy<H;gy+=gap){x.beginPath();x.arc(gx,gy,1,0,6.283);x.fill();}
+  // faint dotted grid, drifting
+  x.fillStyle='rgba(150,170,220,.06)';
+  var gap=44,ox=(t*9)%gap,oy=(t*5)%gap;
+  for(var gx=-gap+ox;gx<W;gx+=gap)for(var gy=-gap+oy;gy<H;gy+=gap){x.beginPath();x.arc(gx,gy,1.1,0,6.283);x.fill();}
   // breaking-news glow pulse, top-right
-  var pulse=.05+.035*Math.sin(t*.7);
-  var g=x.createRadialGradient(W*.88,-H*.08,0,W*.88,-H*.08,Math.max(W,H)*.62);
+  var pulse=.075+.05*Math.sin(t*1.3);
+  var g=x.createRadialGradient(W*.88,-H*.08,0,W*.88,-H*.08,Math.max(W,H)*.66);
   g.addColorStop(0,'rgba(230,51,41,'+pulse+')');g.addColorStop(1,'rgba(230,51,41,0)');
   x.fillStyle=g;x.fillRect(0,0,W,H);
-  // occasional diagonal light sweep (every ~11s, lasts ~2.4s)
-  var cycle=t%11;
-  if(cycle<2.4){
-   var p=cycle/2.4,sx=-W*.35+p*(W*1.7);
+  // diagonal light sweep (every ~7s, lasts ~1.8s)
+  var cycle=t%7;
+  if(cycle<1.8){
+   var p=cycle/1.8,sx=-W*.35+p*(W*1.7);
    var lg=x.createLinearGradient(sx,0,sx+W*.32,H*.55);
-   lg.addColorStop(0,'rgba(255,190,120,0)');lg.addColorStop(.5,'rgba(255,190,120,.045)');lg.addColorStop(1,'rgba(255,190,120,0)');
+   lg.addColorStop(0,'rgba(255,190,120,0)');lg.addColorStop(.5,'rgba(255,190,120,.09)');lg.addColorStop(1,'rgba(255,190,120,0)');
    x.fillStyle=lg;x.save();x.translate(sx,0);x.transform(1,0,-.35,1,0,0);x.fillRect(0,0,W*.32,H);x.restore();
   }
-  // drifting glowing particles
+  // fast spark particles: streak trail + glow halo + bright core
+  x.lineCap='round';
   for(var i=0;i<ps.length;i++){var q=ps[i];
-   q.x+=q.vx+Math.sin(t*.6+q.ph)*.05;q.y+=q.vy;
-   if(q.y<-6){q.y=H+6;q.x=Math.random()*W} if(q.x<-6)q.x=W+6; if(q.x>W+6)q.x=-6;
-   var tw=q.a*(.65+.35*Math.sin(t*1.4+q.ph));
-   var rg=x.createRadialGradient(q.x,q.y,0,q.x,q.y,q.r*5);
+   q.x+=q.vx+Math.sin(t*1.3+q.ph)*.14;q.y+=q.vy;
+   if(q.y<-10){q.y=H+10;q.x=Math.random()*W} if(q.x<-10)q.x=W+10; if(q.x>W+10)q.x=-10;
+   var tw=q.a*(.55+.45*Math.sin(t*q.sp+q.ph));
+   // streak trail behind the spark
+   var tx=q.x-q.vx*22,ty=q.y-q.vy*22;
+   var tg=x.createLinearGradient(q.x,q.y,tx,ty);
+   tg.addColorStop(0,'rgba('+q.hue+','+Math.min(tw+.15,.8)+')');tg.addColorStop(1,'rgba('+q.hue+',0)');
+   x.strokeStyle=tg;x.lineWidth=Math.max(q.r*.75,.9);
+   x.beginPath();x.moveTo(q.x,q.y);x.lineTo(tx,ty);x.stroke();
+   // glow halo
+   var rg=x.createRadialGradient(q.x,q.y,0,q.x,q.y,q.r*6);
    rg.addColorStop(0,'rgba('+q.hue+','+tw+')');rg.addColorStop(1,'rgba('+q.hue+',0)');
-   x.fillStyle=rg;x.beginPath();x.arc(q.x,q.y,q.r*5,0,6.283);x.fill();
-   x.fillStyle='rgba('+q.hue+','+Math.min(tw+.25,.85)+')';
+   x.fillStyle=rg;x.beginPath();x.arc(q.x,q.y,q.r*6,0,6.283);x.fill();
+   // bright spark core
+   x.fillStyle='rgba(255,236,200,'+Math.min(tw+.45,.95)+')';
+   x.beginPath();x.arc(q.x,q.y,Math.max(q.r*.55,.8),0,6.283);x.fill();
+   x.fillStyle='rgba('+q.hue+','+Math.min(tw+.3,.9)+')';
    x.beginPath();x.arc(q.x,q.y,q.r,0,6.283);x.fill();
   }
   requestAnimationFrame(frame);
