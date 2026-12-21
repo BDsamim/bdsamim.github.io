@@ -202,5 +202,64 @@ nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',functio
  },true);
 })();
 </script>
+
+<!-- ambient-bg:start -->
+<style>
+#ambient-bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#ambient-bg{display:none}}
+</style>
+<canvas id="ambient-bg" aria-hidden="true"></canvas>
+<script>
+(function(){
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var c=document.getElementById('ambient-bg');if(!c)return;
+ var x=c.getContext('2d'),W=0,H=0,ps=[],running=true,t0=performance.now();
+ function resize(){
+  var d=Math.min(window.devicePixelRatio||1,1.5);
+  W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+  var n=W<640?26:60;ps=[];
+  for(var i=0;i<n;i++)ps.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.1,
+    vx:(Math.random()-.5)*.16,vy:-.05-Math.random()*.22,
+    hue:Math.random()<.72?'230,51,41':'245,166,35',a:.14+Math.random()*.4,ph:Math.random()*6.28});
+ }
+ resize();addEventListener('resize',resize);
+ document.addEventListener('visibilitychange',function(){running=!document.hidden;if(running)requestAnimationFrame(frame);});
+ function frame(now){
+  if(!running)return;
+  var t=(now-t0)/1000;x.clearRect(0,0,W,H);
+  // faint dotted grid, slowly drifting
+  x.fillStyle='rgba(150,170,220,.055)';
+  var gap=44,ox=(t*4)%gap,oy=(t*2)%gap;
+  for(var gx=-gap+ox;gx<W;gx+=gap)for(var gy=-gap+oy;gy<H;gy+=gap){x.beginPath();x.arc(gx,gy,1,0,6.283);x.fill();}
+  // breaking-news glow pulse, top-right
+  var pulse=.05+.035*Math.sin(t*.7);
+  var g=x.createRadialGradient(W*.88,-H*.08,0,W*.88,-H*.08,Math.max(W,H)*.62);
+  g.addColorStop(0,'rgba(230,51,41,'+pulse+')');g.addColorStop(1,'rgba(230,51,41,0)');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  // occasional diagonal light sweep (every ~11s, lasts ~2.4s)
+  var cycle=t%11;
+  if(cycle<2.4){
+   var p=cycle/2.4,sx=-W*.35+p*(W*1.7);
+   var lg=x.createLinearGradient(sx,0,sx+W*.32,H*.55);
+   lg.addColorStop(0,'rgba(255,190,120,0)');lg.addColorStop(.5,'rgba(255,190,120,.045)');lg.addColorStop(1,'rgba(255,190,120,0)');
+   x.fillStyle=lg;x.save();x.translate(sx,0);x.transform(1,0,-.35,1,0,0);x.fillRect(0,0,W*.32,H);x.restore();
+  }
+  // drifting glowing particles
+  for(var i=0;i<ps.length;i++){var q=ps[i];
+   q.x+=q.vx+Math.sin(t*.6+q.ph)*.05;q.y+=q.vy;
+   if(q.y<-6){q.y=H+6;q.x=Math.random()*W} if(q.x<-6)q.x=W+6; if(q.x>W+6)q.x=-6;
+   var tw=q.a*(.65+.35*Math.sin(t*1.4+q.ph));
+   var rg=x.createRadialGradient(q.x,q.y,0,q.x,q.y,q.r*5);
+   rg.addColorStop(0,'rgba('+q.hue+','+tw+')');rg.addColorStop(1,'rgba('+q.hue+',0)');
+   x.fillStyle=rg;x.beginPath();x.arc(q.x,q.y,q.r*5,0,6.283);x.fill();
+   x.fillStyle='rgba('+q.hue+','+Math.min(tw+.25,.85)+')';
+   x.beginPath();x.arc(q.x,q.y,q.r,0,6.283);x.fill();
+  }
+  requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+})();
+</script>
+<!-- ambient-bg:end -->
 </body>
 </html>
