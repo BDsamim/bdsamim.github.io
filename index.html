@@ -98,21 +98,41 @@ h2{font-size:clamp(28px,4vw,40px);margin:0;line-height:1.15}
 .track{height:11px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden;margin-top:16px;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
 .track i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--red),var(--red2));box-shadow:0 0 18px rgba(230,51,41,.65);transition:width 1.2s cubic-bezier(.22,1,.36,1)}
 video{width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;object-fit:cover;display:block}
-/* Follow: 3-per-row logo badge grid, animated */
-.follow-stage{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
-.follow-card{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:22px;padding:24px 14px 20px;text-align:center;cursor:pointer;opacity:0;transform:translateY(34px) scale(.96);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1),border-color .35s,box-shadow .35s;transition-delay:calc(var(--i,0)*90ms),calc(var(--i,0)*90ms),0s,0s}
-.follow-stage.in .follow-card{opacity:1;transform:none}
-.follow-card:hover,.follow-card:focus-visible,.follow-card.active{transition-delay:0s;transform:translateY(-6px) scale(1.035);border-color:rgba(230,51,41,.6);box-shadow:0 24px 50px rgba(0,0,0,.5),0 0 0 1px rgba(230,51,41,.25),0 12px 38px rgba(230,51,41,.2);z-index:2}
-.follow-card .badge{width:76px;height:76px;margin:2px auto 12px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);transition:transform .45s cubic-bezier(.22,1,.36,1)}
-.follow-card:hover .badge,.follow-card.active .badge{transform:scale(1.12) rotate(-3deg)}
-.follow-card .badge svg{width:48px;height:48px;display:block}
-.follow-card h3{margin:0;font-size:21px;font-family:'Inter Tight',sans-serif}
-.follow-card .handle{color:var(--muted);font-size:13px;margin:4px 0 14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.follow-card .follow-btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:9px 22px;border-radius:999px;box-shadow:0 8px 26px rgba(230,51,41,.4);transition:background .3s,transform .3s}
-.follow-card .follow-btn:hover{background:var(--red2);transform:scale(1.05)}
-.follow-card:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
-@media(max-width:760px){.follow-stage{gap:9px}.follow-card{border-radius:16px;padding:16px 6px 14px}.follow-card .badge{width:52px;height:52px;margin-bottom:8px}.follow-card .badge svg{width:34px;height:34px}.follow-card h3{font-size:15px}.follow-card .handle{font-size:10.5px;margin:3px 0 10px}.follow-card .follow-btn{font-size:11px;padding:7px 14px}}
-@media (prefers-reduced-motion:reduce){.follow-card{opacity:1;transform:none}}
+/* Follow: orbit of platform badges around BDsamim logo */
+.follow-stage{--R:178px;--bs:94px;position:relative;height:470px;margin-top:8px}
+.follow-stage::before,.follow-stage::after{content:"";position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.follow-stage::before{width:calc(var(--R)*2);height:calc(var(--R)*2);border:1.5px dashed rgba(230,51,41,.45);box-shadow:0 0 60px rgba(230,51,41,.12) inset}
+.follow-stage::after{width:calc(var(--R)*2 + 56px);height:calc(var(--R)*2 + 56px);border:1px solid rgba(255,255,255,.07)}
+.orbit-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:148px;height:148px;border-radius:50%;overflow:hidden;border:3px solid rgba(230,51,41,.75);box-shadow:0 0 0 6px rgba(230,51,41,.12),0 18px 50px rgba(0,0,0,.6),0 0 44px rgba(230,51,41,.35);background:#0A0F1C;z-index:3}
+.orbit-center img{width:100%;height:100%;object-fit:cover;display:block}
+.orbit-spin{position:absolute;inset:0;animation:orbitSpin 26s linear infinite;z-index:2}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+@keyframes orbitCounter{from{transform:rotate(calc(var(--a)*-1))}to{transform:rotate(calc(var(--a)*-1 - 360deg))}}
+.follow-card{position:absolute;left:50%;top:50%;width:var(--bs);height:var(--bs);margin:calc(var(--bs)/-2) 0 0 calc(var(--bs)/-2);transform:rotate(var(--a)) translateX(var(--R));cursor:pointer}
+.follow-card .upright{width:100%;height:100%;animation:orbitCounter 26s linear infinite}
+.follow-card .badge{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1.5px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s,box-shadow .35s}
+.follow-card .badge svg{width:56%;height:56%;display:block}
+.follow-card h3,.follow-card .handle,.follow-card .follow-btn{display:none}
+.follow-card:hover .badge,.follow-card:focus-visible .badge,.follow-card.active .badge{transform:scale(1.18);border-color:rgba(230,51,41,.8);box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 34px rgba(230,51,41,.45)}
+.follow-card:focus-visible{outline:2px solid var(--red2);outline-offset:4px;border-radius:50%}
+.follow-stage:hover .orbit-spin,.follow-stage:hover .upright,.follow-stage.paused .orbit-spin,.follow-stage.paused .upright{animation-play-state:paused}
+.orbit-info{max-width:430px;margin:2px auto 0;text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:18px 20px;transition:opacity .3s,transform .3s}
+.orbit-info.swap{opacity:0;transform:translateY(8px)}
+.orbit-info h3{margin:0;font-size:23px;font-family:'Inter Tight',sans-serif}
+.orbit-info .handle{color:var(--muted);font-size:14px;margin:4px 0 14px}
+.orbit-info .follow-btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:10px 28px;border-radius:999px;box-shadow:0 8px 26px rgba(230,51,41,.4)}
+.orbit-info .follow-btn:hover{background:var(--red2)}
+@media(max-width:760px){.follow-stage{--R:126px;--bs:70px;height:350px}.orbit-center{width:104px;height:104px}}
+/* Reduced motion: static 3-per-row grid */
+.follow-stage.grid-mode{height:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.follow-stage.grid-mode::before,.follow-stage.grid-mode::after,.follow-stage.grid-mode .orbit-center{display:none}
+.follow-stage.grid-mode .orbit-spin{position:static;display:contents;animation:none}
+.follow-stage.grid-mode .follow-card{position:static;width:auto;height:auto;margin:0;transform:none;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:18px;padding:18px 8px 16px;text-align:center}
+.follow-stage.grid-mode .upright{animation:none}
+.follow-stage.grid-mode .follow-card .badge{width:62px;height:62px;margin:0 auto 10px}
+.follow-stage.grid-mode .follow-card h3{display:block;margin:0;font-size:17px}
+.follow-stage.grid-mode .follow-card .handle{display:block;color:var(--muted);font-size:12px;margin:3px 0 12px}
+.follow-stage.grid-mode .follow-card .follow-btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:12px;padding:8px 18px;border-radius:999px}
 .about p{color:var(--muted);font-size:18px;max-width:820px}
 footer{border-top:1px solid var(--line);margin-top:64px;padding:26px 0 34px;color:var(--muted);font-size:14px}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -223,7 +243,7 @@ h2.in .w{opacity:1;transform:none}
 </div></div>
 
 <section id="follow" class="reveal"><p class="label">Follow BDsamim</p><h2 data-t="followTitle">সব প্ল্যাটফর্মে ফলো করুন</h2>
-<div class="follow-stage" id="followGrid" aria-label="Social platforms"></div></section>
+<div class="follow-stage" id="followGrid" aria-label="Social platforms"></div><div class="orbit-info" id="orbitInfo"></div></section>
 
 <section class="about reveal-l" id="about"><p class="label">About</p><h2 data-t="aboutTitle">পরিচিতি</h2>
 <p data-t="about1">আমি BDsamim। সৌদি আরব থেকে বাংলাদেশের রাজনীতি, আন্তর্জাতিক বিষয় এবং সমসাময়িক ঘটনাপ্রবাহ নিয়ে ভিডিও তৈরি করি। জটিল বিষয়কে সহজ ভাষায়, প্রাসঙ্গিক তথ্য ও ভিজ্যুয়াল উপস্থাপনার মাধ্যমে দর্শকের কাছে পৌঁছে দেওয়াই আমার কাজের মূল লক্ষ্য।</p>
@@ -323,17 +343,28 @@ Instagram:'<svg viewBox="0 0 64 64"><defs><linearGradient id="igg" x1="0" y1="1"
 Substack:'<svg viewBox="0 0 64 64"><path d="M12 12h40v7H12zM12 24h40v7H12zM12 36h40v16L32 42 12 52z" fill="#FF6719"/></svg>',
 LinkedIn:'<svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="9" fill="#0A66C2"/><circle cx="20" cy="21" r="4.6" fill="#fff"/><rect x="16" y="29" width="8" height="21" fill="#fff"/><path d="M31 50V29h7.6v3.4c1.6-2.5 4.4-4 7.8-4 6 0 9.6 4 9.6 11V50h-8v-9.4c0-3.4-1.5-5.2-4.3-5.2-2.9 0-4.7 2-4.7 5.2V50z" fill="#fff"/></svg>'};
 (function(){
- const stage=document.getElementById('followGrid');
- stage.innerHTML=SOCIALS.map(([n,u,h],i)=>`<article class="follow-card" tabindex="0" style="--i:${i}" aria-label="${n} ${h}"><div class="badge">${ICONS[n]||''}</div><h3>${n}</h3><p class="handle">${h}</p><a class="follow-btn" href="${u}" target="_blank" rel="noopener">Follow ↗</a></article>`).join('');
- const cards=[...stage.children];
- cards.forEach(c=>{
-  c.addEventListener('click',e=>{if(!e.target.closest('a')){cards.forEach(x=>x.classList.toggle('active',x===c&&!x.classList.contains('active')));}});
-  c.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.target.closest('a'))c.querySelector('.follow-btn').click();});
+ const stage=document.getElementById('followGrid'),info=document.getElementById('orbitInfo');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fav=document.querySelector('link[rel="apple-touch-icon"]')||document.querySelector('link[rel="icon"]');
+ stage.innerHTML=`<div class="orbit-center"><img alt="BDsamim" src="${fav?fav.href:''}"></div><div class="orbit-spin">`+
+  SOCIALS.map(([n,u,h],i)=>`<article class="follow-card" tabindex="0" style="--a:${i*60}deg" data-i="${i}" aria-label="${n} ${h}"><div class="upright"><div class="badge">${ICONS[n]||''}</div><h3>${n}</h3><p class="handle">${h}</p><a class="follow-btn" href="${u}" target="_blank" rel="noopener">Follow ↗</a></div></article>`).join('')+'</div>';
+ const cards=[...stage.querySelectorAll('.follow-card')];
+ let pauseTimer=null;
+ function show(i){
+  const [n,u,h]=SOCIALS[i];
+  cards.forEach((c,j)=>c.classList.toggle('active',j===i));
+  info.classList.add('swap');
+  setTimeout(()=>{info.innerHTML=`<h3>${n}</h3><p class="handle">${h}</p><a class="follow-btn" href="${u}" target="_blank" rel="noopener">Follow on ${n} ↗</a>`;info.classList.remove('swap');},reduced?0:180);
+ }
+ function pause(){stage.classList.add('paused');clearTimeout(pauseTimer);pauseTimer=setTimeout(()=>stage.classList.remove('paused'),4500);}
+ cards.forEach((c,i)=>{
+  c.addEventListener('click',e=>{if(e.target.closest('a')&&stage.classList.contains('grid-mode'))return;e.preventDefault();show(i);pause();});
+  c.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)show(i);});
+  c.addEventListener('focus',()=>{show(i);pause();});
+  c.addEventListener('keydown',e=>{if(e.key==='Enter')show(i);});
  });
- if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){stage.classList.add('in');io.disconnect();}})},{threshold:.2});
-  io.observe(stage);
- }else stage.classList.add('in');
+ if(reduced){stage.classList.add('grid-mode');info.style.display='none';}
+ show(0);
 })();
 document.getElementById('foot').innerHTML=SOCIALS.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('');
 document.getElementById('ytBtn').href=CONFIG.youtube;
