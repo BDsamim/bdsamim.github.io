@@ -116,12 +116,6 @@ video{width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;object-fit
 .follow-card:hover .badge,.follow-card:focus-visible .badge,.follow-card.active .badge{transform:scale(1.18);border-color:rgba(230,51,41,.8);box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 34px rgba(230,51,41,.45)}
 .follow-card:focus-visible{outline:2px solid var(--red2);outline-offset:4px;border-radius:50%}
 .follow-stage:hover .orbit-spin,.follow-stage:hover .upright,.follow-stage.paused .orbit-spin,.follow-stage.paused .upright{animation-play-state:paused}
-.orbit-info{max-width:430px;margin:2px auto 0;text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:18px 20px;transition:opacity .3s,transform .3s}
-.orbit-info.swap{opacity:0;transform:translateY(8px)}
-.orbit-info h3{margin:0;font-size:23px;font-family:'Inter Tight',sans-serif}
-.orbit-info .handle{color:var(--muted);font-size:14px;margin:4px 0 14px}
-.orbit-info .follow-btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:10px 28px;border-radius:999px;box-shadow:0 8px 26px rgba(230,51,41,.4)}
-.orbit-info .follow-btn:hover{background:var(--red2)}
 @media(max-width:760px){.follow-stage{--R:126px;--bs:70px;height:350px}.orbit-center{width:104px;height:104px}}
 /* Reduced motion: static 3-per-row grid */
 .follow-stage.grid-mode{height:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -243,7 +237,7 @@ h2.in .w{opacity:1;transform:none}
 </div></div>
 
 <section id="follow" class="reveal"><p class="label">Follow BDsamim</p><h2 data-t="followTitle">সব প্ল্যাটফর্মে ফলো করুন</h2>
-<div class="follow-stage" id="followGrid" aria-label="Social platforms"></div><div class="orbit-info" id="orbitInfo"></div></section>
+<div class="follow-stage" id="followGrid" aria-label="Social platforms"></div></section>
 
 <section class="about reveal-l" id="about"><p class="label">About</p><h2 data-t="aboutTitle">পরিচিতি</h2>
 <p data-t="about1">আমি BDsamim। সৌদি আরব থেকে বাংলাদেশের রাজনীতি, আন্তর্জাতিক বিষয় এবং সমসাময়িক ঘটনাপ্রবাহ নিয়ে ভিডিও তৈরি করি। জটিল বিষয়কে সহজ ভাষায়, প্রাসঙ্গিক তথ্য ও ভিজ্যুয়াল উপস্থাপনার মাধ্যমে দর্শকের কাছে পৌঁছে দেওয়াই আমার কাজের মূল লক্ষ্য।</p>
@@ -343,28 +337,12 @@ Instagram:'<svg viewBox="0 0 64 64"><defs><linearGradient id="igg" x1="0" y1="1"
 Substack:'<svg viewBox="0 0 64 64"><path d="M12 12h40v7H12zM12 24h40v7H12zM12 36h40v16L32 42 12 52z" fill="#FF6719"/></svg>',
 LinkedIn:'<svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="9" fill="#0A66C2"/><circle cx="20" cy="21" r="4.6" fill="#fff"/><rect x="16" y="29" width="8" height="21" fill="#fff"/><path d="M31 50V29h7.6v3.4c1.6-2.5 4.4-4 7.8-4 6 0 9.6 4 9.6 11V50h-8v-9.4c0-3.4-1.5-5.2-4.3-5.2-2.9 0-4.7 2-4.7 5.2V50z" fill="#fff"/></svg>'};
 (function(){
- const stage=document.getElementById('followGrid'),info=document.getElementById('orbitInfo');
+ const stage=document.getElementById('followGrid');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const fav=document.querySelector('link[rel="apple-touch-icon"]')||document.querySelector('link[rel="icon"]');
  stage.innerHTML=`<div class="orbit-center"><img alt="BDsamim" src="${fav?fav.href:''}"></div><div class="orbit-spin">`+
-  SOCIALS.map(([n,u,h],i)=>`<article class="follow-card" tabindex="0" style="--a:${i*60}deg" data-i="${i}" aria-label="${n} ${h}"><div class="upright"><div class="badge">${ICONS[n]||''}</div><h3>${n}</h3><p class="handle">${h}</p><a class="follow-btn" href="${u}" target="_blank" rel="noopener">Follow ↗</a></div></article>`).join('')+'</div>';
- const cards=[...stage.querySelectorAll('.follow-card')];
- let pauseTimer=null;
- function show(i){
-  const [n,u,h]=SOCIALS[i];
-  cards.forEach((c,j)=>c.classList.toggle('active',j===i));
-  info.classList.add('swap');
-  setTimeout(()=>{info.innerHTML=`<h3>${n}</h3><p class="handle">${h}</p><a class="follow-btn" href="${u}" target="_blank" rel="noopener">Follow on ${n} ↗</a>`;info.classList.remove('swap');},reduced?0:180);
- }
- function pause(){stage.classList.add('paused');clearTimeout(pauseTimer);pauseTimer=setTimeout(()=>stage.classList.remove('paused'),4500);}
- cards.forEach((c,i)=>{
-  c.addEventListener('click',e=>{if(e.target.closest('a')&&stage.classList.contains('grid-mode'))return;e.preventDefault();show(i);pause();});
-  c.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)show(i);});
-  c.addEventListener('focus',()=>{show(i);pause();});
-  c.addEventListener('keydown',e=>{if(e.key==='Enter')show(i);});
- });
- if(reduced){stage.classList.add('grid-mode');info.style.display='none';}
- show(0);
+  SOCIALS.map(([n,u,h],i)=>`<a class="follow-card" href="${u}" target="_blank" rel="noopener" style="--a:${i*60}deg" aria-label="Follow BDsamim on ${n} ${h}"><div class="upright"><div class="badge">${ICONS[n]||''}</div><h3>${n}</h3><p class="handle">${h}</p><span class="follow-btn">Follow ↗</span></div></a>`).join('')+'</div>';
+ if(reduced)stage.classList.add('grid-mode');
 })();
 document.getElementById('foot').innerHTML=SOCIALS.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('');
 document.getElementById('ytBtn').href=CONFIG.youtube;
