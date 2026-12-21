@@ -2,24 +2,43 @@ name: Update videos from YouTube
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    # every 15 minutes (GitHub may delay scheduled runs a few minutes)
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch: {}
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-videos
+  cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/update_videos.py
-      - run: python scripts/update_meta.py
+
+      # Each platform is independent: one failing never blocks the others,
+      # and every script keeps its existing data on failure.
+      - name: Update YouTube
+        run: python scripts/update_videos.py
+        continue-on-error: true
+
+      - name: Update Facebook/Instagram
+        run: python scripts/update_meta.py
+        continue-on-error: true
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
+
+      - name: Update TikTok (best effort)
+        run: python scripts/update_tiktok.py
+        continue-on-error: true
+
       - name: Commit if changed
         run: |
           if [ -n "$(git status --porcelain data)" ]; then
@@ -27,5 +46,11 @@ jobs:
             git config user.email "bot@users.noreply.github.com"
             git add data
             git commit -m "Update videos"
-            git push
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              echo "push attempt $i failed, retrying"
+              sleep 10
+            done
+          else
+            echo "No data changes"
           fi
