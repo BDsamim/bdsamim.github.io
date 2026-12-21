@@ -196,6 +196,43 @@ h2.in .w{opacity:1;transform:none}
 {"@type":"WebPage","@id":"https://bdsamim.github.io/#webpage","url":"https://bdsamim.github.io/","name":"BDsamim | বাংলাদেশের রাজনীতি, কূটনীতি ও ভাইরাল খবর","description":"প্রবাস থেকে বাংলাদেশের রাজনীতি, আন্তর্জাতিক বিষয়, সৌদি আরবে ড্রাইভিং ও প্রবাস জীবনের ভিডিও, বিশ্লেষণ ও অভিজ্ঞতা।","inLanguage":"bn-BD","isPartOf":{"@id":"https://bdsamim.github.io/#website"},"about":{"@id":"https://bdsamim.github.io/#organization"}}
 ]}
 </script>
+
+<style>
+/* Liquid glass hero CTAs + socials */
+.hero .ctas{gap:10px;margin-top:24px}
+.hero .btn.glass{position:relative;isolation:isolate;overflow:hidden;min-height:40px;padding:0 16px;gap:8px;font-size:14px;color:#fff;
+ background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.06) 45%,rgba(255,255,255,.12));
+ border:1px solid rgba(255,255,255,.38);border-radius:999px;
+ backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -10px 18px rgba(255,255,255,.08),0 10px 26px rgba(0,0,0,.35);
+ transition:transform .45s cubic-bezier(.22,1.4,.36,1),border-radius .45s ease,box-shadow .45s ease,background .45s ease;
+ animation:glassFloat 5.5s ease-in-out infinite}
+.hero .btn.glass:nth-child(2){animation-delay:-2.7s}
+.hero .btn.primary.glass{background:linear-gradient(135deg,rgba(255,90,80,.62),rgba(230,51,41,.38) 48%,rgba(160,18,12,.45));border-color:rgba(255,170,160,.65);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -10px 18px rgba(255,255,255,.10),0 10px 28px rgba(230,51,41,.38)}
+.hero .btn.glass svg{width:20px;height:20px;flex:0 0 auto;filter:drop-shadow(0 2px 5px rgba(0,0,0,.35))}
+.hero .btn.glass::before,.hero .glass-pill::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+ background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.55) 48%,transparent 68%);transform:translateX(-130%);transition:transform .8s ease}
+.hero .btn.glass::after,.hero .glass-pill::after{content:"";position:absolute;left:8%;right:8%;top:2px;height:42%;border-radius:999px;pointer-events:none;
+ background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0));filter:blur(1px)}
+.hero .btn.glass:hover,.hero .glass-pill:hover{transform:translateY(-3px) scale(1.045);border-radius:18px 999px 18px 999px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 16px 34px rgba(0,0,0,.42),0 0 22px rgba(230,51,41,.35)}
+.hero .btn.glass:hover::before,.hero .glass-pill:hover::before{transform:translateX(130%)}
+.hero .btn.glass:active,.hero .glass-pill:active{transform:translateY(0) scale(.97)}
+@keyframes glassFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.hero .socials{gap:8px;margin-top:14px}
+.hero .glass-pill{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 11px 0 8px;
+ font-size:12px;font-weight:650;color:rgba(255,255,255,.92);border-radius:999px;border:1px solid rgba(255,255,255,.30);
+ background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 50%,rgba(255,255,255,.11));
+ backdrop-filter:blur(12px) saturate(165%);-webkit-backdrop-filter:blur(12px) saturate(165%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -8px 14px rgba(255,255,255,.06),0 8px 20px rgba(0,0,0,.30);
+ transition:transform .45s cubic-bezier(.22,1.4,.36,1),border-radius .45s ease,box-shadow .45s ease;
+ animation:glassIn .8s cubic-bezier(.22,1,.36,1) both,glassFloat 6s ease-in-out infinite;animation-delay:calc(1.35s + var(--i)*.09s),calc(var(--i)*-.8s)}
+.hero .glass-pill svg{width:17px;height:17px;flex:0 0 auto;border-radius:5px}
+@keyframes glassIn{from{opacity:0;transform:translateY(16px) scale(.85);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@media(max-width:760px){.hero .btn.glass{min-height:38px;padding:0 13px;font-size:13px}.hero .glass-pill{min-height:30px;font-size:11.5px;padding:0 9px 0 7px}.hero .glass-pill svg{width:15px;height:15px}}
+@media(prefers-reduced-motion:reduce){.hero .btn.glass,.hero .glass-pill{animation:none}}
+</style>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -214,7 +251,7 @@ h2.in .w{opacity:1;transform:none}
 <h1><b>BD</b>samim</h1>
 <p class="tagline" data-t="tagline">বাংলাদেশের রাজনীতি, কূটনীতি ও ভাইরাল খবর</p>
 <p class="sub" data-t="sub">প্রবাস থেকে প্রতিদিনের বিশ্লেষণ, আন্তর্জাতিক বিষয় আর সৌদি আরবে ড্রাইভিং ও প্রবাস জীবনের বাস্তব গল্প।</p>
-<div class="ctas"><a class="btn primary" id="ytBtn" target="_blank" rel="noopener" data-t="ctaYt">ইউটিউবে দেখুন</a><a class="btn" href="#catalog" data-t="ctaCatalog">সব ভিডিও দেখুন</a></div>
+<div class="ctas"><a class="btn primary glass" id="ytBtn" target="_blank" rel="noopener"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="13" width="56" height="38" rx="11" fill="#FF0033"/><path d="M27 23l16 9-16 9z" fill="#fff"/></svg><span data-t="ctaYt">ইউটিউবে দেখুন</span></a><a class="btn glass" href="#catalog"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="21" height="21" rx="6" fill="currentColor" opacity=".95"/><rect x="35" y="8" width="21" height="21" rx="6" fill="currentColor" opacity=".55"/><rect x="8" y="35" width="21" height="21" rx="6" fill="currentColor" opacity=".55"/><rect x="35" y="35" width="21" height="21" rx="6" fill="currentColor" opacity=".95"/></svg><span data-t="ctaCatalog">সব ভিডিও দেখুন</span></a></div>
 <div class="socials" id="socials"></div>
 </div></section>
 
@@ -329,7 +366,6 @@ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-presse
 document.getElementById('search').placeholder=t.search;
 document.getElementById('ticker').innerHTML=t.ticker.repeat(4);
 document.getElementById('filters').innerHTML=Object.keys(t.cats).map(c=>`<button data-cat="${c}" aria-pressed="${c===cat}">${t.cats[c]}</button>`).join('');
-document.getElementById('socials').innerHTML=SOCIALS.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join('');
 const ICONS={
 YouTube:'<svg viewBox="0 0 64 64"><rect x="4" y="14" width="56" height="36" rx="10" fill="#FF0000"/><path d="M27 23l16 9-16 9z" fill="#fff"/></svg>',
 Facebook:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#1877F2"/><path d="M40 58V38h7l1.5-9H40v-5c0-2.6 1-4 4.5-4H49V11h-7c-7.5 0-11 4.6-11 11v7h-7v9h7v20z" fill="#fff"/></svg>',
@@ -337,6 +373,8 @@ TikTok:'<svg viewBox="0 0 64 64"><path d="M42 8v30.5a10.5 10.5 0 1 1-8-10.2V18a2
 Instagram:'<svg viewBox="0 0 64 64"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".45" stop-color="#FA7E1E"/><stop offset=".7" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="7" y="7" width="50" height="50" rx="15" fill="url(#igg)"/><circle cx="32" cy="32" r="11" fill="none" stroke="#fff" stroke-width="4.5"/><circle cx="47" cy="17" r="3.4" fill="#fff"/></svg>',
 Substack:'<svg viewBox="0 0 64 64"><path d="M12 12h40v7H12zM12 24h40v7H12zM12 36h40v16L32 42 12 52z" fill="#FF6719"/></svg>',
 LinkedIn:'<svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="9" fill="#0A66C2"/><circle cx="20" cy="21" r="4.6" fill="#fff"/><rect x="16" y="29" width="8" height="21" fill="#fff"/><path d="M31 50V29h7.6v3.4c1.6-2.5 4.4-4 7.8-4 6 0 9.6 4 9.6 11V50h-8v-9.4c0-3.4-1.5-5.2-4.3-5.2-2.9 0-4.7 2-4.7 5.2V50z" fill="#fff"/></svg>'};
+const HERO_ORDER=['YouTube','Facebook','Instagram','TikTok','Substack','LinkedIn'];
+document.getElementById('socials').innerHTML=HERO_ORDER.map((n,i)=>{const f=SOCIALS.find(x=>x[0]===n);return `<a class="glass-pill" style="--i:${i}" href="${f[1]}" target="_blank" rel="noopener" aria-label="${n} ${f[2]}">${ICONS[n]||''}<span>${n}</span></a>`}).join('');
 (function(){
  const stage=document.getElementById('followGrid');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
