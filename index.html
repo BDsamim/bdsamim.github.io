@@ -232,6 +232,25 @@ h2.in .w{opacity:1;transform:none}
 @keyframes glassIn{from{opacity:0;transform:translateY(16px) scale(.85);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
 @media(max-width:760px){.hero .btn.glass{min-height:38px;padding:0 13px;font-size:13px}.hero .glass-pill{min-height:30px;font-size:11.5px;padding:0 9px 0 7px}.hero .glass-pill svg{width:15px;height:15px}}
 @media(prefers-reduced-motion:reduce){.hero .btn.glass,.hero .glass-pill{animation:none}}
+/* Liquid glass tagline marquee */
+.hero .tagline-marquee{position:relative;isolation:isolate;overflow:hidden;max-width:min(560px,100%);margin:20px 0 14px;padding:10px 0;
+ border-radius:999px;border:1px solid rgba(255,255,255,.36);color:#fff;
+ background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.06) 45%,rgba(230,51,41,.16));
+ backdrop-filter:blur(16px) saturate(175%);-webkit-backdrop-filter:blur(16px) saturate(175%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.60),inset 0 -12px 20px rgba(255,255,255,.08),0 12px 30px rgba(0,0,0,.36),0 0 24px rgba(230,51,41,.18);
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.hero .tagline-marquee::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+ background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.45) 48%,transparent 68%);transform:translateX(-130%);transition:transform .9s ease}
+.hero .tagline-marquee::after{content:"";position:absolute;left:8%;right:8%;top:2px;height:42%;border-radius:999px;pointer-events:none;z-index:2;
+ background:linear-gradient(180deg,rgba(255,255,255,.40),rgba(255,255,255,0));filter:blur(1px)}
+.hero .tagline-marquee:hover::before{transform:translateX(130%)}
+.hero .tagline-track{display:flex;width:max-content;will-change:transform;animation:taglineScroll 22s linear infinite}
+.hero .tagline-marquee:hover .tagline-track,.hero .tagline-marquee:focus-within .tagline-track{animation-play-state:paused}
+.hero .tagline-item{display:inline-flex;align-items:center;gap:22px;padding-right:22px;white-space:nowrap;font-size:clamp(17px,2.3vw,22px);font-weight:650;letter-spacing:.01em;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.hero .tagline-item i{font-style:normal;color:var(--red2);font-size:.72em;text-shadow:0 0 12px rgba(230,51,41,.9)}
+@keyframes taglineScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:760px){.hero .tagline-marquee{max-width:100%;padding:9px 0}.hero .tagline-track{animation-duration:18s}.hero .tagline-item{font-size:16px;gap:18px;padding-right:18px}}
+@media(prefers-reduced-motion:reduce){.hero .tagline-track{animation:none}}
 </style>
 </head>
 <body>
@@ -249,7 +268,7 @@ h2.in .w{opacity:1;transform:none}
 <div class="beam"></div><div class="hero-in">
 <p class="kicker" data-t="kicker">কন্টেন্ট ক্রিয়েটর · সৌদি আরব</p>
 <h1><b>BD</b>samim</h1>
-<p class="tagline" data-t="tagline">বাংলাদেশের রাজনীতি, কূটনীতি ও ভাইরাল খবর</p>
+<div class="tagline tagline-marquee"><div class="tagline-track"><span class="tagline-item"><span data-t="tagline">বাংলাদেশের রাজনীতি, কূটনীতি ও ভাইরাল খবর</span><i aria-hidden="true">✦</i></span><span class="tagline-item" aria-hidden="true"><span data-t="tagline">বাংলাদেশের রাজনীতি, কূটনীতি ও ভাইরাল খবর</span><i aria-hidden="true">✦</i></span><span class="tagline-item" aria-hidden="true"><span data-t="tagline">বাংলাদেশের রাজনীতি, কূটনীতি ও ভাইরাল খবর</span><i aria-hidden="true">✦</i></span><span class="tagline-item"><span data-t="tagline">বাংলাদেশের রাজনীতি, কূটনীতি ও ভাইরাল খবর</span><i aria-hidden="true">✦</i></span><span class="tagline-item" aria-hidden="true"><span data-t="tagline">বাংলাদেশের রাজনীতি, কূটনীতি ও ভাইরাল খবর</span><i aria-hidden="true">✦</i></span><span class="tagline-item" aria-hidden="true"><span data-t="tagline">বাংলাদেশের রাজনীতি, কূটনীতি ও ভাইরাল খবর</span><i aria-hidden="true">✦</i></span></div></div>
 <p class="sub" data-t="sub">প্রবাস থেকে প্রতিদিনের বিশ্লেষণ, আন্তর্জাতিক বিষয় আর সৌদি আরবে ড্রাইভিং ও প্রবাস জীবনের বাস্তব গল্প।</p>
 <div class="ctas"><a class="btn primary glass" id="ytBtn" target="_blank" rel="noopener"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="13" width="56" height="38" rx="11" fill="#FF0033"/><path d="M27 23l16 9-16 9z" fill="#fff"/></svg><span data-t="ctaYt">ইউটিউবে দেখুন</span></a><a class="btn glass" href="#catalog"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="21" height="21" rx="6" fill="currentColor" opacity=".95"/><rect x="35" y="8" width="21" height="21" rx="6" fill="currentColor" opacity=".55"/><rect x="8" y="35" width="21" height="21" rx="6" fill="currentColor" opacity=".55"/><rect x="35" y="35" width="21" height="21" rx="6" fill="currentColor" opacity=".95"/></svg><span data-t="ctaCatalog">সব ভিডিও দেখুন</span></a></div>
 <div class="socials" id="socials"></div>
