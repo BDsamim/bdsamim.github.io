@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -258,7 +258,7 @@ bn:{navAbout:'পরিচিতি',kicker:'কন্টেন্ট ক্র�
 en:{navAbout:'About',kicker:'Content creator · Saudi Arabia',tagline:'Bangladesh politics, diplomacy & viral news',sub:'Daily analysis from abroad, international affairs, and real-life driving and expat stories from Saudi Arabia.',ctaYt:'Watch on YouTube',ctaCatalog:'Browse all videos',catalogTitle:'Latest videos',loadMore:'Load more',seriesKicker:'Ongoing series',seriesTitle:'365 Days, 365 Videos',seriesBody:'One video every day — politics, trending topics and life on Saudi roads.',followTitle:'Follow on every platform',aboutTitle:'About',about1:'I’m BDsamim, a digital content creator based in Saudi Arabia. I create video stories and commentary on Bangladesh politics, international affairs and current events, explaining important topics in clear, accessible language.',about2:'I also share real-life experiences from driving in Saudi Arabia and everyday expat life—bringing together public affairs, places, journeys and personal perspectives.',day:'Day',of:'of 365',left:'days to go',starting:'Starting soon',search:'Search videos…',empty:'No videos yet.',shorts:'Shorts',ticker:'🔴 Bangladesh politics &nbsp;•&nbsp; Diplomacy &nbsp;•&nbsp; Viral news &nbsp;•&nbsp; New video every day &nbsp;•&nbsp; ',cats:{all:'All',bdpol:'Bangladesh Politics',intl:'International',trend:'Trending',expat:'Driving & Expat Life'}}
 };
 const RULES=[['expat',['vlog','ভ্লগ','driving','ড্রাইভিং','প্রবাস জীবন','expat life','abha','আবহা','khamis','খামিস','road trip']],['bdpol',['bangladesh politic','রাজনীতি','নির্বাচন','election','বিএনপি','bnp','আওয়ামী','awami','জামায়াত','jamaat','এনসিপি','ncp','ইউনূস','yunus','তারেক','সংসদ','সরকার','#bdpolitics']],['intl',['international','আন্তর্জাতিক','world','বিশ্ব','ভারত','india','আমেরিকা','america','usa','trump','ট্রাম্প','ইরান','iran','ইসরায়েল','israel','গাজা','gaza','ফিলিস্তিন','palestine','রাশিয়া','russia','ইউক্রেন','ukraine','চীন','china','পাকিস্তান','pakistan']]];
-let lang=(()=>{try{return localStorage.getItem('lang')||'bn'}catch(e){return'bn'}})();
+let lang='en';
 let cat='all',q='',shown=CONFIG.perPage,videos=[],extra={};
 let seriesShown=0,seriesSeen=false,seriesAnimating=false,seriesObserverReady=false;
 const bnNum=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
@@ -434,6 +434,36 @@ if(!reduced){
     });
   },{passive:true});
 }
+})();
+</script>
+<style id="clickfx-css">
+.fx-ring{position:fixed;z-index:9999;pointer-events:none;border:2.5px solid rgba(255,70,55,.95);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 24px rgba(230,51,41,.75),inset 0 0 14px rgba(230,51,41,.5)}
+.fx-spark{position:fixed;z-index:9999;pointer-events:none;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffb199 35%,#e63329 75%);box-shadow:0 0 10px rgba(255,90,60,.9);transform:translate(-50%,-50%)}
+.fx-pop{animation:fxPop .38s cubic-bezier(.22,1,.36,1)}
+@keyframes fxPop{0%{transform:scale(1)}35%{transform:scale(.965)}70%{transform:scale(1.025)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.fx-ring,.fx-spark{display:none}.fx-pop{animation:none}}
+</style>
+<script id="clickfx-js">
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ document.addEventListener('pointerdown',function(e){
+  var x=e.clientX,y=e.clientY;
+  var ring=document.createElement('span');ring.className='fx-ring';
+  ring.style.left=x+'px';ring.style.top=y+'px';ring.style.width='14px';ring.style.height='14px';
+  document.body.appendChild(ring);
+  ring.animate([{width:'14px',height:'14px',opacity:1},{width:'120px',height:'120px',opacity:0}],{duration:520,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=function(){ring.remove()};
+  for(var i=0;i<10;i++){
+   var s=document.createElement('span');s.className='fx-spark';
+   s.style.left=x+'px';s.style.top=y+'px';document.body.appendChild(s);
+   var a=(Math.PI*2*i/10)+Math.random()*.5,d=42+Math.random()*46;
+   (function(el,dx,dy){el.animate([
+     {transform:'translate(-50%,-50%) scale(1)',opacity:1},
+     {transform:'translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px)) scale(.2)',opacity:0}
+    ],{duration:480+Math.random()*220,easing:'cubic-bezier(.17,.84,.44,1)'}).onfinish=function(){el.remove()};})(s,Math.cos(a)*d,Math.sin(a)*d-14);
+  }
+  var t=e.target.closest&&e.target.closest('.card,.follow-card,button,a,.chip');
+  if(t){t.classList.remove('fx-pop');void t.offsetWidth;t.classList.add('fx-pop');setTimeout(function(){t.classList.remove('fx-pop')},400);}
+ },true);
 })();
 </script>
 </body>

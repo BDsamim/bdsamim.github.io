@@ -27,7 +27,7 @@ const CAT_WORDS = {
   trend: ['trending', 'trend', 'ট্রেন্ডিং'], expat: ['vlog', 'driving', 'expat', 'ভ্লগ', 'প্রবাস']
 };
 
-let lang = (() => { try { return localStorage.getItem('lang') || 'bn'; } catch (e) { return 'bn'; } })();
+let lang = 'en';
 let cat = 'all', shown = PER_PAGE, items = [];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
